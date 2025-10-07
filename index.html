@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="mk">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Flappy Vogel</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap"
+    />
+  </head>
+  <body>
+    <main id="app">
+      <aside
+        class="panel left-panel"
+        id="leftPanel"
+        aria-label="Controls and skins"
+      >
+        <div class="card">
+          <h2 class="title">Flappy Modern</h2>
+          <p class="muted">Современа верзија — избери skin и притисни Start</p>
+
+          <div class="section">
+            <div class="section-title">Choose skin</div>
+            <div id="skinList" class="skinList" role="list"></div>
+          </div>
+
+          <div class="section">
+            <div class="section-title">Controls</div>
+            <div class="btnRow">
+              <button id="startBtn" class="btn primary">Start</button>
+              <button id="retryBtn" class="btn">Restart</button>
+              <button id="homeBtn" class="btn ghost">Home</button>
+            </div>
+
+            <div class="btnRow" style="margin-top: 10px">
+              <button id="pauseBtn" class="btn">Pause</button>
+              <button id="muteBtn" class="btn">Mute</button>
+            </div>
+          </div>
+
+          <div class="foot small">
+            Tap space / click / touch to flap • Works on mobile & desktop
+          </div>
+        </div>
+      </aside>
+
+      <section class="center-area">
+        <div id="gameWrap" class="gameWrap">
+          <canvas
+            id="gameCanvas"
+            width="480"
+            height="640"
+            aria-label="Flappy Modern game canvas"
+          ></canvas>
+
+          <div id="menuOverlay" class="overlay hidden">
+            <div class="menuCard">
+              <h1>Flappy Modern</h1>
+              <p class="sub">Кликни/тапни за да почнеш</p>
+              <div class="menuActions">
+                <button id="overlayStart" class="btn large primary">
+                  Start
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div id="gameOver" class="overlay hidden">
+            <div class="menuCard">
+              <h2>Game Over</h2>
+              <p id="finalScore">Score: 0</p>
+              <div class="menuActions">
+                <button id="retryBtn2" class="btn primary">Retry</button>
+                <button id="homeBtn2" class="btn ghost">Home</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="bottomBar">
+          <div class="leftSlot" id="bottomLeft"></div>
+          <div class="centerSlot">
+            <button id="startBtnBottom" class="btn primary">Start</button>
+            <button id="retryBtnBottom" class="btn">Restart</button>
+          </div>
+          <div class="rightSlot" id="bottomRight"></div>
+        </div>
+      </section>
+
+      <aside
+        class="panel right-panel"
+        id="rightPanel"
+        aria-label="Score and best"
+      >
+        <div class="card hudCard">
+          <div class="hudRow">
+            <div>
+              <div class="hudLabel">Score</div>
+              <div id="score" class="hudValue">0</div>
+            </div>
+            <div>
+              <div class="hudLabel">Best</div>
+              <div id="best" class="hudValue">0</div>
+            </div>
+          </div>
+
+          <div class="section" style="margin-top: 16px">
+            <div class="section-title">Quick actions</div>
+            <div class="btnRow">
+              <button id="pauseBtnRight" class="btn">Pause</button>
+              <button id="muteBtnRight" class="btn">Mute</button>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </main>
+
+    <script src="game.js"></script>
+  </body>
+</html>
